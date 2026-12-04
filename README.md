@@ -15,7 +15,7 @@ By Epic. A MelonLoader mod for A Township Tale.
 ### Making a Zipline Arrow
 - **At the workbench:** a **stick + a rope clump**.
 - **The recipe page:** it turns up in loot as a random recipe page, the same way the game's own recipe pages do. Letting go of the original page adds it to your recipe book. To craft, open the book, tear out a copy of the Zipline page and put that copy on the workbench.
-- **Or spawn the page:** set `Verbose` to true in the server's settings, and the server's log prints the page's prefab number at start-up (`Recipe page 'ATT_ZiplineArrowRecipe' is prefab N`). Spawn it with `spawn <player> N`.
+- **Or spawn the page:** the server's log prints its prefab number at start-up (`Recipe page 'ATT_ZiplineArrowRecipe' is prefab N`). Spawn it with `spawn <player> N`.
 - **Or spawn the arrow:** `spawn <player> 46068`
 - Fit an arrowhead and feathers as usual. It's a real arrow shaft underneath.
 
@@ -57,7 +57,7 @@ In `UserData/MelonPreferences.cfg`, under `[ZiplineArrow]`. "Server" settings go
 | `HookHeight` | 0.04 | your game | How far above the rope the bow sits while riding (m). |
 | `Climbable` | true | your game | Players with the climbing skill can climb the line, using no stamina. |
 | `RopeThickness` | 2.4 | your game | Rope thickness in cm (looks only). |
-| `Verbose` | false | both | Log shots, lines, rides and climbing, and the recipe page's prefab number, for testing. |
+| `Verbose` | false | both | Log shots, lines, rides and climbing, for testing. |
 
 ## IDs
 
