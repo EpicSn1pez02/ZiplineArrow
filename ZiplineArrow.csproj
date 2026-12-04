@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>ZiplineArrow</AssemblyName>
+    <RootNamespace>ZiplineArrow</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- The game folder (with MelonLoader installed). Override with -p:GameDir="..." -->
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildThisFileDirectory)..\..\</GameDir>
+    <!-- SyncLib.dll, for the workbench recipe. Override with -p:SyncLibPath="..." -->
+    <SyncLibPath Condition="'$(SyncLibPath)' == ''">$(GameDir)Mods\SyncLib.dll</SyncLibPath>
+    <Managed>$(GameDir)A Township Tale_Data\Managed\</Managed>
+    <!-- Compile against the game's own Mono framework assemblies (no NuGet targeting pack needed). -->
+    <FrameworkPathOverride>$(Managed)</FrameworkPathOverride>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(Managed)mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(Managed)System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(Managed)System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(Managed)netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Root.Township"><HintPath>$(Managed)Root.Township.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="$(Managed)Alta*.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="$(Managed)UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="$(Managed)Township.Core.Runtime.dll" Private="false" />
+    <Reference Include="MelonLoader"><HintPath>$(GameDir)MelonLoader\net35\MelonLoader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SyncLib"><HintPath>$(SyncLibPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameDir)MelonLoader\net35\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <!-- Optional local install targets (client modpack + local server), from LocalPaths.props next to this file. -->
+  <Import Project="LocalPaths.props" Condition="Exists('LocalPaths.props')" />
+  <Target Name="InstallMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' And ('$(ClientPackDir)' != '' Or '$(ServerModsDir)' != '')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ClientPackDir)" Condition="'$(ClientPackDir)' != '' And Exists('$(ClientPackDir)')" ContinueOnError="true" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ServerModsDir)" Condition="'$(ServerModsDir)' != '' And Exists('$(ServerModsDir)')" ContinueOnError="true" />
+    <Message Importance="high" Text="Installed $(TargetFileName) into your Mods folders." />
+  </Target>
+
+</Project>

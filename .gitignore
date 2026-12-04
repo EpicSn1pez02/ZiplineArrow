@@ -1,0 +1,6 @@
+bin/
+obj/
+LocalPaths.props
+NOTES.local.md
+*.user
+.vs/
