@@ -61,7 +61,7 @@ namespace ZiplineArrow
                     r = WorkbenchRecipeRegistry.Register(owner, Definition(result, glyph, Stick));
                 }
                 done = true;
-                Core.Log.Msg($"Workbench recipe ready: {arrowPart} + a rope clump = a Zipline Arrow. Recipe page '{PageName}' is prefab {r.Page.Hash} " +
+                if (Core.Verbose.Value) Core.Log.Msg($"Workbench recipe ready: {arrowPart} + a rope clump = a Zipline Arrow. Recipe page '{PageName}' is prefab {r.Page.Hash} " +
                              $"(spawn it with: spawn <player> {r.Page.Hash}); native recipe {r.RecipeHash}.");
             }
             catch (Exception e)
