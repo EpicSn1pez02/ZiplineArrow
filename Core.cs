@@ -2,7 +2,7 @@ using System;
 using MelonLoader;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(ZiplineArrow.Core), "Zipline Arrow", "1.5.3", "Epic")]
+[assembly: MelonInfo(typeof(ZiplineArrow.Core), "Zipline Arrow", "1.5.4", "Epic")]
 [assembly: MelonGame("Alta", "A Township Tale")]
 [assembly: MelonOptionalDependencies("SyncLib")]
 

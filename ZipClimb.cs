@@ -95,6 +95,7 @@ namespace ZiplineArrow
         /// </summary>
         public static void Tick()
         {
+            DropLostRope();
             if (roots.Count == 0) return;
             roots.RemoveAll(r => r == null);
             bool on = !ZipRider.Riding;
@@ -198,11 +199,59 @@ namespace ZiplineArrow
             }
         }
 
+        /// <summary>
+        /// Lets go of a rope that's gone. The game's climbing keeps hold of its grip point even after the collider
+        /// under it is destroyed, so a player climbing a line that came down hung in the air (and drifted the way
+        /// they'd been moving). Any hand still gripping one of our colliders once it's destroyed or switched off
+        /// breaks its grip, and the player falls as if they'd let go.
+        /// </summary>
+        private static void DropLostRope()
+        {
+            if (rope.Count == 0) return;
+            ClimbingHandler h = Handler;
+            if (h != null)
+            {
+                foreach (ClimbingHand hand in new[] { h.LeftHand, h.RightHand })
+                {
+                    try
+                    {
+                        if (hand == null || !hand.IsClimbing) continue;
+                        Collider c = GripOf(hand);
+                        if (ReferenceEquals(c, null) || !rope.Contains(c)) continue;
+                        if (c != null && c.enabled && c.gameObject.activeInHierarchy) continue;   // still there
+                        hand.BreakGrip(isVoluntary: false);
+                        if (Core.Verbose.Value) Core.Log.Msg("The rope you were climbing is gone; let go of it.");
+                    }
+                    catch (Exception e) { if (Core.Verbose.Value) Core.Log.Warning("Letting go of a lost rope: " + e.Message); }
+                }
+            }
+            rope.RemoveWhere(c => c == null);   // destroyed with their line
+        }
+
+        /// <summary>Breaks any local hand's grip on colliders under this holder (before they're destroyed).</summary>
+        public static void ReleaseFrom(GameObject holder)
+        {
+            if (holder == null || rope.Count == 0) return;
+            ClimbingHandler h = Handler;
+            if (h == null) return;
+            foreach (ClimbingHand hand in new[] { h.LeftHand, h.RightHand })
+            {
+                try
+                {
+                    if (hand == null || !hand.IsClimbing) continue;
+                    Collider c = GripOf(hand);
+                    if (c != null && rope.Contains(c) && c.transform.IsChildOf(holder.transform)) hand.BreakGrip(isVoluntary: false);
+                }
+                catch { }
+            }
+        }
+
         public static void Clear(GameObject holder)
         {
             if (holder == null) return;
             Transform old = holder.transform.Find("Zipline Climb");
             if (old == null) return;
+            ReleaseFrom(holder);
             foreach (Collider c in old.GetComponentsInChildren<Collider>(true)) rope.Remove(c);
             roots.Remove(old.gameObject);
             UnityEngine.Object.Destroy(old.gameObject);

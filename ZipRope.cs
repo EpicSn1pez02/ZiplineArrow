@@ -52,7 +52,7 @@ namespace ZiplineArrow
             Lines.Remove(anchor);
             if (anchor == null || !views.TryGetValue(anchor, out View v)) return;
             views.Remove(anchor);
-            if (v.Go != null) Object.Destroy(v.Go);
+            if (v.Go != null) { ZipClimb.ReleaseFrom(v.Go); Object.Destroy(v.Go); }
             if (v.Mesh != null) Object.Destroy(v.Mesh);
             ZipRider.LineGone(anchor);
         }
@@ -84,7 +84,7 @@ namespace ZiplineArrow
             {
                 views.Remove(kv.Key);
                 Lines.Remove(kv.Key);
-                if (kv.Value.Go != null) Object.Destroy(kv.Value.Go);
+                if (kv.Value.Go != null) { ZipClimb.ReleaseFrom(kv.Value.Go); Object.Destroy(kv.Value.Go); }
                 if (kv.Value.Mesh != null) Object.Destroy(kv.Value.Mesh);
             }
         }
